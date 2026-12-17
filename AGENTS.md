@@ -5,6 +5,7 @@
 - Chạy toàn bộ bộ test hợp đồng: `npm test`
 - Chạy thử danh sách sách trên bản sao dữ liệu (hôm nay 18/12/2026): `node scripts/try.js books`
 - Chạy thử phiếu quá hạn trên bản sao dữ liệu: `node scripts/try.js overdue`
+- Chạy thử tìm sách theo tên hoặc tác giả trên bản sao dữ liệu: `node scripts/try.js search mang`
 - Chạy thử chuỗi lệnh nối bằng `+` không làm đổi dữ liệu thật: `node scripts/try.js borrow S03 BD05 + books`
 - Cú pháp chạy trực tiếp chương trình CLI: `node src/app.js <lệnh> [tham số]`
 

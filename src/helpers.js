@@ -44,6 +44,15 @@ function countActiveLoansForReader(loans, readerCode) {
   return loans.filter(loan => loan.reader === readerCode && loan.return_date === null).length;
 }
 
+function stripVietnamese(text) {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase();
+}
+
 module.exports = {
   trimInput,
   normalizeCode,
@@ -53,4 +62,5 @@ module.exports = {
   nextLoanCode,
   hasOverdueLoan,
   countActiveLoansForReader,
+  stripVietnamese,
 };

@@ -1,7 +1,14 @@
 // Lệnh borrow: tạo phiếu mượn sách theo quy định trong docs/contract.md.
 const { readData, writeData } = require('./store');
 const { today, addDays, formatDate } = require('./dates');
-const { trimInput, normalizeCode, nextLoanCode } = require('./helpers');
+const {
+  trimInput,
+  normalizeCode,
+  availableCopies,
+  nextLoanCode,
+  hasOverdueLoan,
+  countActiveLoansForReader,
+} = require('./helpers');
 
 function borrowBook(params) {
   const rawBook = trimInput(params[0]);
@@ -27,6 +34,16 @@ function borrowBook(params) {
   }
 
   const currentDate = today();
+  if (hasOverdueLoan(loans, reader.code, currentDate)) {
+    return { code: 1, errors: [`${reader.code} có sách quá hạn, cần trả trước khi mượn`] };
+  }
+  if (countActiveLoansForReader(loans, reader.code) >= 3) {
+    return { code: 1, errors: [`${reader.code} đang mượn 3 cuốn, không mượn thêm được`] };
+  }
+  if (availableCopies(book, loans) <= 0) {
+    return { code: 1, errors: [`Sách ${book.code} đã hết bản`] };
+  }
+
   const dueDate = addDays(currentDate, 14);
   const code = nextLoanCode(loans);
   loans.push({

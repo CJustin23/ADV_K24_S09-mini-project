@@ -1,4 +1,5 @@
 // Hàm dùng chung cho chuẩn hóa mã nhập và tính số bản sách còn lại.
+const { daysBetween } = require('./dates');
 
 function trimInput(value) {
   return String(value ?? '').trim();
@@ -30,6 +31,19 @@ function nextLoanCode(loans) {
   return 'PM' + String(max + 1).padStart(3, '0');
 }
 
+function hasOverdueLoan(loans, readerCode, currentDate) {
+  return loans.some(
+    loan =>
+      loan.reader === readerCode &&
+      loan.return_date === null &&
+      daysBetween(loan.due_date, currentDate) > 0,
+  );
+}
+
+function countActiveLoansForReader(loans, readerCode) {
+  return loans.filter(loan => loan.reader === readerCode && loan.return_date === null).length;
+}
+
 module.exports = {
   trimInput,
   normalizeCode,
@@ -37,4 +51,6 @@ module.exports = {
   availableCopies,
   formatBookLine,
   nextLoanCode,
+  hasOverdueLoan,
+  countActiveLoansForReader,
 };

@@ -3,6 +3,7 @@
 const { readData } = require('./store');
 const { formatBookLine } = require('./helpers');
 const { borrowBook } = require('./borrow');
+const { returnBook } = require('./return');
 
 const USAGE = [
   'Cách dùng:',
@@ -24,6 +25,7 @@ function run(params) {
   const command = params[0];
   if (command === 'books') return listBooks();
   if (command === 'borrow') return borrowBook(params.slice(1));
+  if (command === 'return') return returnBook(params.slice(1));
   return { code: 1, errors: USAGE };
 }
 

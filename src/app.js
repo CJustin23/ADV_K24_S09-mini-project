@@ -4,6 +4,7 @@ const { readData } = require('./store');
 const { formatBookLine } = require('./helpers');
 const { borrowBook } = require('./borrow');
 const { returnBook } = require('./return');
+const { listOverdue } = require('./overdue');
 
 const USAGE = [
   'Cách dùng:',
@@ -26,6 +27,7 @@ function run(params) {
   if (command === 'books') return listBooks();
   if (command === 'borrow') return borrowBook(params.slice(1));
   if (command === 'return') return returnBook(params.slice(1));
+  if (command === 'overdue') return listOverdue();
   return { code: 1, errors: USAGE };
 }
 

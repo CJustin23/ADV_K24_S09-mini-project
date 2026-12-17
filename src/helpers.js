@@ -21,10 +21,20 @@ function formatBookLine(book, loans) {
   return `${book.code} | ${book.name} | ${book.author} | còn ${remaining}/${book.copies}`;
 }
 
+function nextLoanCode(loans) {
+  let max = 0;
+  for (const loan of loans) {
+    const num = Number.parseInt(String(loan.code || '').replace(/^PM/i, ''), 10);
+    if (!Number.isNaN(num) && num > max) max = num;
+  }
+  return 'PM' + String(max + 1).padStart(3, '0');
+}
+
 module.exports = {
   trimInput,
   normalizeCode,
   countActiveLoansForBook,
   availableCopies,
   formatBookLine,
+  nextLoanCode,
 };
